@@ -1,4 +1,381 @@
-function getProgramsData() {
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekod Pengalaman Kaderisasi PEPIAS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] } } } };
+  </script>
+</head>
+<body class="bg-gradient-to-br from-blue-50/50 via-white to-sky-50/40 text-slate-800 font-sans min-h-screen">
+  <!-- Pengepala -->
+  <header class="bg-white/80 backdrop-blur border-b border-slate-200/70 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">P</div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-tight">Kaderisasi PEPIAS</h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Direktori Pengalaman Program (3 Tahun)</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl">
+        <button id="tab-form" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-blue-700 shadow-sm">Borang Ahli</button>
+        <button id="tab-admin" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900">Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-container" class="max-w-2xl mx-auto px-4 py-6 sm:py-10">
+    <div id="status-banner" class="hidden mb-6 rounded-2xl px-4 py-3.5 text-sm font-medium border shadow-sm"></div>
+
+    <!-- PAPARAN BORANG AWAM -->
+    <section id="view-form">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-100/80 text-blue-800 text-[11px] font-semibold mb-2">Ambil masa ~1–2 minit sahaja</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Assalamualaikum! Jom kongsi pengalaman anda</h2>
+        <p class="text-sm text-slate-600 mt-1.5 max-w-lg mx-auto leading-relaxed">Data ini membantu Majlis Kaderisasi Pusat mengenali pengalaman anda dalam program PEPIAS.</p>
+      </div>
+
+      <!-- Bar Kemajuan -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 mb-5 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+          <span id="step-label" class="text-blue-700">Langkah 1 — Profil Diri</span>
+          <span id="step-pct">25%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-blue-500 rounded-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+      </div>
+
+      <form id="member-form" class="space-y-5">
+        <!-- LANGKAH 1: PROFIL -->
+        <div id="step-1" class="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">1. Profil Diri</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Isi maklumat asas anda di bawah.</p>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Penuh <span class="text-rose-500">*</span></label>
+              <input id="f-name" type="text" required placeholder="Seperti dalam kad pengenalan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. Kad Pengenalan <span class="text-rose-500">*</span></label>
+                <input id="f-ic" type="text" required placeholder="Contoh: 020902-10-XXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. Telefon <span class="text-rose-500">*</span></label>
+                <input id="f-phone" type="tel" required placeholder="Contoh: 012-3456789" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Emel <span class="text-rose-500">*</span></label>
+              <input id="f-email" type="email" required placeholder="nama@contoh.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Cawangan <span class="text-rose-500">*</span></label>
+                <select id="f-branch" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="">-- Pilih Cawangan --</option>
+                  <option value="Kuala Selangor">Kuala Selangor</option>
+                  <option value="Kuala Langat">Kuala Langat</option>
+                  <option value="Ampang">Ampang</option>
+                  <option value="Bangi">Bangi</option>
+                  <option value="Gombak">Gombak</option>
+                  <option value="Klang">Klang</option>
+                  <option value="Sabak Bernam">Sabak Bernam</option>
+                  <option value="Petaling Jaya">Petaling Jaya</option>
+                  <option value="Shah Alam">Shah Alam</option>
+                  <option value="Pusat">Pusat</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Status <span class="text-rose-500">*</span></label>
+                <select id="f-status" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="">-- Pilih Status --</option>
+                  <option value="Pimpinan Kanan">Pimpinan Kanan</option>
+                  <option value="Mantan Pimpinan Kanan">Mantan Pimpinan Kanan</option>
+                  <option value="Exco Pusat">Exco Pusat</option>
+                  <option value="Mantan Exco Pusat">Mantan Exco Pusat</option>
+                  <option value="Mantan Kanan Pusat">Mantan Kanan Pusat</option>
+                  <option value="Pimpinan">Pimpinan</option>
+                  <option value="Mantan Pimpinan">Mantan Pimpinan</option>
+                  <option value="Ahli Biasa">Ahli Biasa</option>
+                  <option value="Tiada">Tiada</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-end pt-2">
+            <button id="to-step-gate" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">Seterusnya →</button>
+          </div>
+        </div>
+
+        <!-- LANGKAH 2: SOALAN PENGGERAK (YA / TIDAK) -->
+        <div id="step-gate" class="hidden bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">2. Penyertaan sebagai Penggerak</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              Adakah anda pernah terlibat sebagai <strong>Penggerak</strong> (JKU, Biro, atau Fasilitator) dalam mana-mana program PEPIAS sepanjang 3 tahun lepas?
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="btn-penggerak-yes" type="button" class="text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 transition">
+              <div class="font-bold text-slate-900 text-sm">Ya, saya pernah jadi Penggerak</div>
+              <div class="text-xs text-slate-500 mt-1">Pilih program &amp; jawatan spesifik anda</div>
+            </button>
+            <button id="btn-penggerak-no" type="button" class="text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition">
+              <div class="font-bold text-slate-900 text-sm">Tidak / Belum lagi</div>
+              <div class="text-xs text-slate-500 mt-1">Terus ke langkah hantar rekod</div>
+            </button>
+          </div>
+          <div class="flex justify-start pt-2">
+            <button id="gate-back-1" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">← Kembali</button>
+          </div>
+        </div>
+
+        <!-- LANGKAH 3: HALAMAN JAWATAN (HANYA JIKA PENGGERAK = YA) -->
+        <div id="step-roles" class="hidden bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">3. Pengalaman Penggerak</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Pilih program, tahun, dan jawatan spesifik yang anda pegang.</p>
+            </div>
+            <button id="add-prog-btn" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold transition">+ Tambah Program</button>
+          </div>
+          <div id="programs-list" class="space-y-3"></div>
+          <div class="flex items-center justify-between gap-3 pt-2">
+            <button id="roles-back-gate" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">← Kembali</button>
+            <button id="roles-to-submit" type="button" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">Seterusnya →</button>
+          </div>
+        </div>
+
+        <!-- LANGKAH TERAKHIR: MINAT, CATATAN, RINGKASAN PENUH & HANTAR -->
+        <div id="step-submit" class="hidden bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Semak &amp; Hantar</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Kongsi minat atau catatan tambahan jika ada, semak maklumat anda, kemudian tekan Hantar.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <label class="block text-xs font-semibold text-slate-700">
+              Minat / Keutamaan Peranan Masa Hadapan <span class="text-slate-400 font-normal">(Pilihan — boleh pilih lebih dari satu)</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Pengarah/Timbalan Pengarah" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Pengarah/Timbalan Pengarah</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Setiausaha/Penolong Setiausaha" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Setiausaha/Penolong Setiausaha</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Bendahari/Penolong Bendahari" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Bendahari/Penolong Bendahari</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Penyelaras Program (PC Pengurusan/Pengisian)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Penyelaras Program (PC Pengurusan/Pengisian)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Ketua Fasilitator/Penolong Ketua Fasilitator" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Ketua Fasilitator/Penolong Ketua Fasilitator</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Fasilitator" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Fasilitator</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Unit Modul" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Unit Modul</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro PREPTECH" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro PREPTECH</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro MCD" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro MCD</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro PUBPRO" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro PUBPRO</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro 2P (Pendaftaran & Perhubungan)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro 2P (Pendaftaran &amp; Perhubungan)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro PEPEL (Logistik)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro PEPEL (Logistik)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro Protokol" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro Protokol</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Catatan Tambahan <span class="text-slate-400 font-normal">(Pilihan)</span></label>
+            <textarea id="f-notes" rows="3" placeholder="Contoh: Berminat menyertai sebagai penggerak program akan datang, atau mahir Canva/multimedia..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+
+          <div class="bg-blue-50/70 border border-blue-200/70 rounded-2xl p-4 text-xs text-blue-900 space-y-3">
+            <p class="font-bold text-sm text-blue-950">Ringkasan Anda (Sila semak sebelum hantar):</p>
+            <div id="review-summary" class="space-y-3 text-blue-900"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-2">
+            <button id="submit-back" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">← Kembali</button>
+            <button id="submit-btn" type="submit" class="px-7 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">Hantar Rekod</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- PAPARAN ADMIN -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div id="admin-login" class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm max-w-md mx-auto">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">Log Masuk Admin</h2>
+        <p class="text-xs text-slate-500 mb-5">Log masuk dengan emel Kaderisasi yang dibenarkan untuk melihat &amp; mengeksport rekod ahli.</p>
+        <form id="login-form" class="space-y-4">
+          <input id="admin-email" type="email" required placeholder="Emel" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="admin-password" type="password" required placeholder="Kata Laluan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <p id="login-error" class="hidden text-xs font-medium text-rose-600"></p>
+          <button id="login-btn" type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm">Log Masuk</button>
+        </form>
+      </div>
+
+      <div id="admin-panel" class="hidden space-y-5">
+        <div class="bg-white border border-slate-200 rounded-2xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-slate-600">Log masuk sebagai <strong id="admin-user-email" class="text-slate-900"></strong></div>
+          <div class="flex items-center gap-2">
+            <button id="export-csv-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Eksport CSV</button>
+            <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold transition">Log Keluar</button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="filter-search" type="text" placeholder="Cari nama, jawatan, telefon..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          <select id="filter-branch" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+            <option value="">Semua Cawangan</option>
+            <option value="Kuala Selangor">Kuala Selangor</option>
+            <option value="Kuala Langat">Kuala Langat</option>
+            <option value="Ampang">Ampang</option>
+            <option value="Bangi">Bangi</option>
+            <option value="Gombak">Gombak</option>
+            <option value="Klang">Klang</option>
+            <option value="Sabak Bernam">Sabak Bernam</option>
+            <option value="Petaling Jaya">Petaling Jaya</option>
+            <option value="Shah Alam">Shah Alam</option>
+            <option value="Pusat">Pusat</option>
+          </select>
+          <select id="filter-penggerak" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+            <option value="">Semua Ahli</option>
+            <option value="yes">Penggerak Sahaja</option>
+            <option value="no">Belum Jadi Penggerak</option>
+          </select>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="px-4 py-3">Ahli</th>
+                <th class="px-4 py-3">Cawangan / Status</th>
+                <th class="px-4 py-3">Pengalaman Penggerak &amp; Minat</th>
+                <th class="px-4 py-3 text-right">Jumlah</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAXnbfxcLGx1ydLY1_yEFGi_L0nKmlf_18",
+      authDomain: "class-poll-94f3c.firebaseapp.com",
+      projectId: "class-poll-94f3c",
+      storageBucket: "class-poll-94f3c.firebasestorage.app",
+      messagingSenderId: "205446802414",
+      appId: "1:205446802414:web:4aa4dafd8c7e7501d5fcff",
+    };
+
+    const PROGRAM_OPTIONS = [
+      "Ihya' Ramadan (IHRAM)",
+      "Perkampungan Menara Gading Selangor (PMGS)",
+      "Kem Latihan Asas PEPIAS (KELAPE)",
+      "Selangor Islamic Youth Leadership Camp (SOUL)",
+      "Lain-lain",
+    ];
+
+    const YEAR_OPTIONS = ["2030", "2029", "2028", "2027", "2026", "2025", "2024"];
+
+    const ROLE_GROUPS = [
+      {
+        group: "Jawatankuasa Utama (JKU)",
+        roles: [
+          "Pengarah", "Timbalan Pengarah", "Setiausaha", "Penolong Setiausaha",
+          "Bendahari", "Penolong Bendahari", "Penyelaras Program (PC Pengurusan)",
+          "Penyelaras Program (PC Pengisian)", "Ketua Fasi", "Penolong Ketua Fasi",
+          "Ketua Unit Modul", "Unit Modul",
+        ],
+      },
+      {
+        group: "Biro (Ketua & AJK)",
+        roles: [
+          "Ketua Biro Persediaan dan Teknikal (PREPTECH)", "AJK Biro Persediaan dan Teknikal (PREPTECH)",
+          "Ketua Biro Makanan dan Cenderahati (MCD)", "AJK Biro Makanan dan Cenderahati (MCD)",
+          "Ketua Biro Promosi, Publisiti dan Dokumentasi (PUBPRO)", "AJK Biro Promosi, Publisiti dan Dokumentasi (PUBPRO)",
+          "Ketua Biro Pendaftaran dan Perhubungan (2P)", "AJK Biro Pendaftaran dan Perhubungan (2P)",
+          "Ketua Biro Pengangkutan, Penginapan dan Logistik (PEPEL)", "AJK Biro Pengangkutan, Penginapan dan Logistik (PEPEL)",
+          "Ketua Biro Protokol", "AJK Biro Protokol",
+        ],
+      },
+      { group: "Fasi", roles: ["Fasilitator"] },
+    ];
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const colRef = collection(db, "kaderisasi_experiences");
+
+    let isPenggerak = false;
+    let allMembers = [];
+    let unsub = null;
+
+    const steps = {
+      1: document.getElementById("step-1"),
+      gate: document.getElementById("step-gate"),
+      roles: document.getElementById("step-roles"),
+      submit: document.getElementById("step-submit"),
+    };
+    const stepLabel = document.getElementById("step-label");
+    const stepPct = document.getElementById("step-pct");
+    const progressBar = document.getElementById("progress-bar");
+    const programsList = document.getElementById("programs-list");
+    const statusBanner = document.getElementById("status-banner");
+
+    function getPreferencesData() {
+      return Array.from(document.querySelectorAll('input[name="pref-role"]:checked')).map(el => el.value);
+    }
+
+    function getProgramsData() {
       return Array.from(document.querySelectorAll(".prog-row"))
         .map(r => {
           const selected = r.querySelector(".p-name").value;
