@@ -13,7 +13,7 @@
   </script>
 </head>
 <body class="bg-gradient-to-br from-blue-50/50 via-white to-sky-50/40 text-slate-800 font-sans min-h-screen">
-  <!-- Header -->
+  <!-- Pengepala -->
   <header class="bg-white/80 backdrop-blur border-b border-slate-200/70 sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
       <div class="flex items-center gap-2.5">
@@ -33,7 +33,7 @@
   <main id="main-container" class="max-w-2xl mx-auto px-4 py-6 sm:py-10">
     <div id="status-banner" class="hidden mb-6 rounded-2xl px-4 py-3.5 text-sm font-medium border shadow-sm"></div>
 
-    <!-- PUBLIC FORM VIEW -->
+    <!-- PAPARAN BORANG AWAM -->
     <section id="view-form">
       <div class="text-center mb-6">
         <span class="inline-block px-3 py-1 rounded-full bg-blue-100/80 text-blue-800 text-[11px] font-semibold mb-2">Ambil masa ~1–2 minit sahaja</span>
@@ -41,7 +41,7 @@
         <p class="text-sm text-slate-600 mt-1.5 max-w-lg mx-auto leading-relaxed">Data ini membantu Majlis Kaderisasi Pusat mengenali pengalaman anda dalam program PEPIAS.</p>
       </div>
 
-      <!-- Progress Bar -->
+      <!-- Bar Kemajuan -->
       <div class="bg-white border border-slate-200/80 rounded-2xl p-4 mb-5 shadow-sm">
         <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
           <span id="step-label" class="text-blue-700">Langkah 1 — Profil Diri</span>
@@ -53,7 +53,7 @@
       </div>
 
       <form id="member-form" class="space-y-5">
-        <!-- STEP 1: PROFILE -->
+        <!-- LANGKAH 1: PROFIL -->
         <div id="step-1" class="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
           <div>
             <h3 class="text-base font-bold text-slate-900">1. Profil Diri</h3>
@@ -107,7 +107,7 @@
                   <option value="Pimpinan">Pimpinan</option>
                   <option value="Mantan Pimpinan">Mantan Pimpinan</option>
                   <option value="Ahli Biasa">Ahli Biasa</option>
-                  <option value="N/A">N/A</option>
+                  <option value="Tiada">Tiada</option>
                 </select>
               </div>
             </div>
@@ -117,7 +117,7 @@
           </div>
         </div>
 
-        <!-- STEP 2: PENGGERAK GATE (YES / NO) -->
+        <!-- LANGKAH 2: SOALAN PENGGERAK (YA / TIDAK) -->
         <div id="step-gate" class="hidden bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
           <div>
             <h3 class="text-base font-bold text-slate-900">2. Penyertaan sebagai Penggerak</h3>
@@ -140,7 +140,7 @@
           </div>
         </div>
 
-        <!-- STEP 3: ROLES PAGE (ONLY IF PENGGERAK = YES) -->
+        <!-- LANGKAH 3: HALAMAN JAWATAN (HANYA JIKA PENGGERAK = YA) -->
         <div id="step-roles" class="hidden bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -156,7 +156,7 @@
           </div>
         </div>
 
-        <!-- FINAL STEP: PREFERENCES, NOTES, FULL REVIEW & SUBMIT -->
+        <!-- LANGKAH TERAKHIR: MINAT, CATATAN, RINGKASAN PENUH & HANTAR -->
         <div id="step-submit" class="hidden bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
           <div>
             <h3 class="text-base font-bold text-slate-900">Semak &amp; Hantar</h3>
@@ -169,8 +169,32 @@
             </label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
-                <input type="checkbox" name="pref-role" value="JKU (Pengarah / MB / PC)" class="rounded text-blue-600 focus:ring-blue-500" />
-                <span>JKU (Pengarah / MB / PC)</span>
+                <input type="checkbox" name="pref-role" value="Pengarah/Timbalan Pengarah" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Pengarah/Timbalan Pengarah</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Setiausaha/Penolong Setiausaha" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Setiausaha/Penolong Setiausaha</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Bendahari/Penolong Bendahari" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Bendahari/Penolong Bendahari</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Penyelaras Program (PC Pengurusan/Pengisian)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Penyelaras Program (PC Pengurusan/Pengisian)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Ketua Fasilitator/Penolong Ketua Fasilitator" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Ketua Fasilitator/Penolong Ketua Fasilitator</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Fasilitator" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Fasilitator</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Unit Modul" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Unit Modul</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
                 <input type="checkbox" name="pref-role" value="Biro PREPTECH" class="rounded text-blue-600 focus:ring-blue-500" />
@@ -185,20 +209,16 @@
                 <span>Biro PUBPRO</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
-                <input type="checkbox" name="pref-role" value="Biro 2P" class="rounded text-blue-600 focus:ring-blue-500" />
+                <input type="checkbox" name="pref-role" value="Biro 2P (Pendaftaran & Perhubungan)" class="rounded text-blue-600 focus:ring-blue-500" />
                 <span>Biro 2P (Pendaftaran &amp; Perhubungan)</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
-                <input type="checkbox" name="pref-role" value="Biro PEPEL" class="rounded text-blue-600 focus:ring-blue-500" />
+                <input type="checkbox" name="pref-role" value="Biro PEPEL (Logistik)" class="rounded text-blue-600 focus:ring-blue-500" />
                 <span>Biro PEPEL (Logistik)</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
                 <input type="checkbox" name="pref-role" value="Biro Protokol" class="rounded text-blue-600 focus:ring-blue-500" />
                 <span>Biro Protokol</span>
-              </label>
-              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
-                <input type="checkbox" name="pref-role" value="Fasilitator" class="rounded text-blue-600 focus:ring-blue-500" />
-                <span>Fasilitator</span>
               </label>
             </div>
           </div>
@@ -221,32 +241,32 @@
       </form>
     </section>
 
-    <!-- ADMIN VIEW -->
+    <!-- PAPARAN ADMIN -->
     <section id="view-admin" class="hidden space-y-6">
       <div id="admin-login" class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm max-w-md mx-auto">
-        <h2 class="text-lg font-bold text-slate-900 mb-1">Admin Sign In</h2>
-        <p class="text-xs text-slate-500 mb-5">Log in with an authorized Kaderisasi email to view &amp; export member records.</p>
+        <h2 class="text-lg font-bold text-slate-900 mb-1">Log Masuk Admin</h2>
+        <p class="text-xs text-slate-500 mb-5">Log masuk dengan emel Kaderisasi yang dibenarkan untuk melihat &amp; mengeksport rekod ahli.</p>
         <form id="login-form" class="space-y-4">
-          <input id="admin-email" type="email" required placeholder="Email" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
-          <input id="admin-password" type="password" required placeholder="Password" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="admin-email" type="email" required placeholder="Emel" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="admin-password" type="password" required placeholder="Kata Laluan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
           <p id="login-error" class="hidden text-xs font-medium text-rose-600"></p>
-          <button id="login-btn" type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm">Sign In</button>
+          <button id="login-btn" type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm">Log Masuk</button>
         </form>
       </div>
 
       <div id="admin-panel" class="hidden space-y-5">
         <div class="bg-white border border-slate-200 rounded-2xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div class="text-xs text-slate-600">Signed in as <strong id="admin-user-email" class="text-slate-900"></strong></div>
+          <div class="text-xs text-slate-600">Log masuk sebagai <strong id="admin-user-email" class="text-slate-900"></strong></div>
           <div class="flex items-center gap-2">
-            <button id="export-csv-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Export CSV</button>
-            <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold transition">Sign Out</button>
+            <button id="export-csv-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Eksport CSV</button>
+            <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold transition">Log Keluar</button>
           </div>
         </div>
 
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input id="filter-search" type="text" placeholder="Search name, role, phone..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input id="filter-search" type="text" placeholder="Cari nama, jawatan, telefon..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           <select id="filter-branch" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
-            <option value="">All Cawangan</option>
+            <option value="">Semua Cawangan</option>
             <option value="Kuala Selangor">Kuala Selangor</option>
             <option value="Kuala Langat">Kuala Langat</option>
             <option value="Ampang">Ampang</option>
@@ -259,9 +279,9 @@
             <option value="Pusat">Pusat</option>
           </select>
           <select id="filter-penggerak" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
-            <option value="">All Members</option>
-            <option value="yes">Penggerak Only</option>
-            <option value="no">Not Yet Penggerak</option>
+            <option value="">Semua Ahli</option>
+            <option value="yes">Penggerak Sahaja</option>
+            <option value="no">Belum Jadi Penggerak</option>
           </select>
         </div>
 
@@ -269,10 +289,10 @@
           <table class="w-full text-left text-sm">
             <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
               <tr>
-                <th class="px-4 py-3">Member</th>
+                <th class="px-4 py-3">Ahli</th>
                 <th class="px-4 py-3">Cawangan / Status</th>
-                <th class="px-4 py-3">Penggerak Experience &amp; Minat</th>
-                <th class="px-4 py-3 text-right">Total</th>
+                <th class="px-4 py-3">Pengalaman Penggerak &amp; Minat</th>
+                <th class="px-4 py-3 text-right">Jumlah</th>
               </tr>
             </thead>
             <tbody id="admin-tbody" class="divide-y divide-slate-100"></tbody>
@@ -313,7 +333,7 @@
           "Pengarah", "Timbalan Pengarah", "Setiausaha", "Penolong Setiausaha",
           "Bendahari", "Penolong Bendahari", "Penyelaras Program (PC Pengurusan)",
           "Penyelaras Program (PC Pengisian)", "Ketua Fasi", "Penolong Ketua Fasi",
-          "Ketu Unit Modul","Unit Modul",
+          "Ketua Unit Modul", "Unit Modul",
         ],
       },
       {
@@ -358,328 +378,3 @@
     function getProgramsData() {
       return Array.from(document.querySelectorAll(".prog-row"))
         .map(r => {
-          const selected = r.querySelector(".p-name").value;
-          const custom = r.querySelector(".p-custom").value.trim();
-          const year = r.querySelector(".p-year").value;
-          const role = r.querySelector(".p-role").value;
-
-          const baseName = selected === "Lain-lain" ? custom : selected;
-          if (!baseName || !year || !role) return null;
-
-          return {
-            program: `${baseName} ${year}`,
-            role,
-          };
-        })
-        .filter(Boolean);
-    }
-
-    function showStep(key) {
-      Object.entries(steps).forEach(([k, el]) => el.classList.toggle("hidden", k !== key));
-      const meta = {
-        1: { label: "Langkah 1 — Profil Diri", pct: "25%" },
-        gate: { label: "Langkah 2 — Penglibatan Penggerak", pct: "50%" },
-        roles: { label: "Langkah 3 — Pengalaman Penggerak", pct: "75%" },
-        submit: { label: "Langkah Terakhir — Semak & Hantar", pct: "100%" },
-      }[key];
-      stepLabel.textContent = meta.label;
-      stepPct.textContent = meta.pct;
-      progressBar.style.width = meta.pct;
-      window.scrollTo({ top: 0, behavior: "smooth" });
-
-      if (key === "submit") {
-        const name = document.getElementById("f-name").value.trim() || "-";
-        const ic = document.getElementById("f-ic").value.trim() || "-";
-        const phone = document.getElementById("f-phone").value.trim() || "-";
-        const email = document.getElementById("f-email").value.trim() || "-";
-        const branch = document.getElementById("f-branch").value || "-";
-        const status = document.getElementById("f-status").value || "-";
-        const programs = isPenggerak ? getProgramsData() : [];
-        const prefs = getPreferencesData();
-
-        const progHtml = isPenggerak && programs.length
-          ? `<ul class="space-y-1.5 mt-1">
-              ${programs.map(p => `
-                <li class="bg-white/80 border border-blue-200/60 rounded-xl px-3 py-2">
-                  <span class="font-semibold text-blue-950">${p.program}</span>
-                  <span class="block text-[11px] text-blue-800">${p.role}</span>
-                </li>
-              `).join("")}
-            </ul>`
-          : `<p class="italic text-blue-800/80 mt-0.5">Tidak / Belum pernah menjadi Penggerak</p>`;
-
-        const prefsHtml = prefs.length
-          ? `<p class="text-blue-950 mt-0.5">${prefs.join(", ")}</p>`
-          : `<p class="italic text-blue-800/70 mt-0.5">Tiada pilihan</p>`;
-
-        document.getElementById("review-summary").innerHTML = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 bg-white/80 border border-blue-200/60 rounded-xl p-3">
-            <div><span class="text-blue-700 font-semibold block">Nama Penuh</span>${name}</div>
-            <div><span class="text-blue-700 font-semibold block">No. Kad Pengenalan</span>${ic}</div>
-            <div><span class="text-blue-700 font-semibold block">No. Telefon</span>${phone}</div>
-            <div><span class="text-blue-700 font-semibold block">Emel</span>${email}</div>
-            <div><span class="text-blue-700 font-semibold block">Cawangan</span>${branch}</div>
-            <div><span class="text-blue-700 font-semibold block">Status</span>${status}</div>
-          </div>
-          <div>
-            <span class="text-blue-800 font-bold block mb-1">Pengalaman Penggerak (${programs.length})</span>
-            ${progHtml}
-          </div>
-          <div>
-            <span class="text-blue-800 font-bold block">Minat / Keutamaan Peranan</span>
-            ${prefsHtml}
-          </div>
-        `;
-      }
-    }
-
-    function showBanner(msg, type = "success") {
-      statusBanner.textContent = msg;
-      statusBanner.className = `mb-6 rounded-2xl px-4 py-3.5 text-sm font-medium border shadow-sm ${
-        type === "success" ? "bg-blue-50 text-blue-800 border-blue-200" : "bg-rose-50 text-rose-800 border-rose-200"
-      }`;
-      statusBanner.classList.remove("hidden");
-      setTimeout(() => statusBanner.classList.add("hidden"), 6000);
-    }
-
-    function addProgramRow() {
-      const row = document.createElement("div");
-      row.className = "prog-row p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5";
-      row.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-          <div class="sm:col-span-5">
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Program</label>
-            <select class="p-name w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="">-- Pilih Program --</option>
-              ${PROGRAM_OPTIONS.map(p => `<option value="${p}">${p}</option>`).join("")}
-            </select>
-          </div>
-          <div class="sm:col-span-3">
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tahun</label>
-            <select class="p-year w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="">-- Tahun --</option>
-              ${YEAR_OPTIONS.map(y => `<option value="${y}">${y}</option>`).join("")}
-            </select>
-          </div>
-          <div class="sm:col-span-4">
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jawatan Spesifik</label>
-            <select class="p-role w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="">-- Pilih Jawatan --</option>
-              ${ROLE_GROUPS.map(g => `<optgroup label="${g.group}">${g.roles.map(r => `<option value="${r}">${r}</option>`).join("")}</optgroup>`).join("")}
-            </select>
-          </div>
-        </div>
-        <div class="p-custom-wrap hidden">
-          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Program Lain</label>
-          <input type="text" class="p-custom w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" placeholder="Contoh: PMGD Kuala Selangor, PEPIKUS, dll." />
-        </div>
-        <div class="flex justify-end">
-          <button type="button" class="remove-row text-xs font-semibold text-rose-500 hover:text-rose-700">Buang baris</button>
-        </div>
-      `;
-
-      const selectProg = row.querySelector(".p-name");
-      const customWrap = row.querySelector(".p-custom-wrap");
-      const customInput = row.querySelector(".p-custom");
-
-      selectProg.addEventListener("change", () => {
-        const isOther = selectProg.value === "Lain-lain";
-        customWrap.classList.toggle("hidden", !isOther);
-        if (!isOther) customInput.value = "";
-      });
-
-      row.querySelector(".remove-row").addEventListener("click", () => {
-        if (programsList.children.length > 1) row.remove();
-      });
-      programsList.appendChild(row);
-    }
-
-    // Update Ringkasan live if user checks preferences on the submit step
-    document.querySelectorAll('input[name="pref-role"]').forEach(el => {
-      el.addEventListener("change", () => {
-        if (!steps.submit.classList.contains("hidden")) showStep("submit");
-      });
-    });
-
-    // Step Navigation
-    document.getElementById("to-step-gate").addEventListener("click", () => {
-      const reqIds = ["f-name", "f-ic", "f-phone", "f-email", "f-branch", "f-status"];
-      for (const id of reqIds) {
-        const el = document.getElementById(id);
-        if (!el.reportValidity()) return;
-      }
-      showStep("gate");
-    });
-    document.getElementById("gate-back-1").addEventListener("click", () => showStep(1));
-    document.getElementById("btn-penggerak-yes").addEventListener("click", () => {
-      isPenggerak = true;
-      if (programsList.children.length === 0) addProgramRow();
-      showStep("roles");
-    });
-    document.getElementById("btn-penggerak-no").addEventListener("click", () => {
-      isPenggerak = false;
-      showStep("submit");
-    });
-    document.getElementById("roles-back-gate").addEventListener("click", () => showStep("gate"));
-    document.getElementById("roles-to-submit").addEventListener("click", () => {
-      if (getProgramsData().length === 0) {
-        showBanner("Sila pilih sekurang-kurangnya satu program, tahun, dan jawatan spesifik.", "error");
-        return;
-      }
-      showStep("submit");
-    });
-    document.getElementById("submit-back").addEventListener("click", () => showStep(isPenggerak ? "roles" : "gate"));
-    document.getElementById("add-prog-btn").addEventListener("click", addProgramRow);
-
-    // Form Submit
-    document.getElementById("member-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = document.getElementById("f-name").value.trim();
-      const docId = name.toLowerCase().replace(/[^a-z0-9]+/g, "_");
-      const btn = document.getElementById("submit-btn");
-      btn.disabled = true;
-      btn.textContent = "Menghantar...";
-
-      try {
-        await setDoc(doc(db, "kaderisasi_experiences", docId), {
-          name,
-          ic: document.getElementById("f-ic").value.trim(),
-          phone: document.getElementById("f-phone").value.trim(),
-          email: document.getElementById("f-email").value.trim(),
-          branch: document.getElementById("f-branch").value,
-          status: document.getElementById("f-status").value,
-          isPenggerak,
-          programs: isPenggerak ? getProgramsData() : [],
-          preferences: getPreferencesData(),
-          notes: document.getElementById("f-notes").value.trim(),
-          updatedAt: serverTimestamp(),
-        });
-        showBanner(`Terima kasih, ${name}! Rekod anda telah berjaya disimpan.`);
-        document.getElementById("member-form").reset();
-        programsList.innerHTML = "";
-        isPenggerak = false;
-        showStep(1);
-      } catch (err) {
-        console.error(err);
-        showBanner("Ralat menyimpan rekod. Sila cuba lagi.", "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Hantar Rekod";
-      }
-    });
-
-    // Tabs
-    const tabForm = document.getElementById("tab-form");
-    const tabAdmin = document.getElementById("tab-admin");
-    tabForm.addEventListener("click", () => {
-      document.getElementById("view-form").classList.remove("hidden");
-      document.getElementById("view-admin").classList.add("hidden");
-      document.getElementById("main-container").className = "max-w-2xl mx-auto px-4 py-6 sm:py-10";
-      tabForm.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-blue-700 shadow-sm";
-      tabAdmin.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900";
-    });
-    tabAdmin.addEventListener("click", () => {
-      document.getElementById("view-form").classList.add("hidden");
-      document.getElementById("view-admin").classList.remove("hidden");
-      document.getElementById("main-container").className = "max-w-5xl mx-auto px-4 py-6 sm:py-10";
-      tabAdmin.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-blue-700 shadow-sm";
-      tabForm.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900";
-    });
-
-    // Admin Dashboard
-    function renderAdminTable() {
-      const q = document.getElementById("filter-search").value.trim().toLowerCase();
-      const b = document.getElementById("filter-branch").value;
-      const pg = document.getElementById("filter-penggerak").value;
-
-      const filtered = allMembers.filter(m => {
-        const matchB = !b || m.branch === b;
-        const matchPg = !pg || (pg === "yes" ? m.isPenggerak : !m.isPenggerak);
-        const blob = `${m.name} ${m.phone || ""} ${m.email || ""} ${m.notes || ""} ${(m.preferences || []).join(" ")} ${(m.programs || []).map(x => `${x.program} ${x.role}`).join(" ")}`.toLowerCase();
-        return matchB && matchPg && (!q || blob.includes(q));
-      });
-
-      const tbody = document.getElementById("admin-tbody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-400 text-sm">No matching records found.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = filtered.map(m => {
-        const progs = m.programs || [];
-        const badges = m.isPenggerak && progs.length
-          ? progs.map(pr => `<span class="inline-block mr-1.5 mb-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 text-[11px] font-medium">${pr.program}: <strong>${pr.role}</strong></span>`).join("")
-          : `<span class="text-xs text-slate-400 italic">Belum pernah jadi Penggerak</span>`;
-        const minatHtml = (m.preferences && m.preferences.length)
-          ? `<div class="mt-1.5 text-[11px] text-slate-600"><span class="font-semibold text-slate-700">Minat:</span> ${m.preferences.join(", ")}</div>`
-          : "";
-        return `
-          <tr class="hover:bg-slate-50/70">
-            <td class="px-4 py-3 align-top">
-              <div class="font-semibold text-slate-900">${m.name}</div>
-              <div class="text-[11px] text-slate-500">${m.ic || ""} • ${m.phone || ""}</div>
-              <div class="text-[11px] text-slate-400">${m.email || ""}</div>
-            </td>
-            <td class="px-4 py-3 align-top text-xs">
-              <div class="font-semibold text-slate-800">${m.branch || "-"}</div>
-              <div class="text-slate-500">${m.status || "-"}</div>
-            </td>
-            <td class="px-4 py-3 align-top">${badges}${minatHtml}${m.notes ? `<p class="text-[11px] text-slate-500 mt-1 italic">"${m.notes}"</p>` : ""}</td>
-            <td class="px-4 py-3 align-top text-right whitespace-nowrap text-xs font-semibold text-slate-700">${progs.length} prog</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("export-csv-btn").addEventListener("click", () => {
-      const rows = [["Nama Penuh", "No. KP", "Telefon", "Emel", "Cawangan", "Status", "Penggerak?", "Program", "Jawatan", "Minat / Keutamaan", "Catatan"].join(",")];
-      allMembers.forEach(m => {
-        const list = (m.programs && m.programs.length) ? m.programs : [{ program: "-", role: "-" }];
-        list.forEach(pr => {
-          rows.push([
-            m.name, m.ic || "", m.phone || "", m.email || "", m.branch || "", m.status || "",
-            m.isPenggerak ? "Ya" : "Tidak", pr.program, pr.role, (m.preferences || []).join("; "), (m.notes || "").replace(/\n/g, " ")
-          ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
-        });
-      });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" }));
-      a.download = "kaderisasi_experiences.csv";
-      a.click();
-    });
-
-    ["filter-search", "filter-branch", "filter-penggerak"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderAdminTable);
-    });
-
-    document.getElementById("login-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById("login-error");
-      errEl.classList.add("hidden");
-      try {
-        await signInWithEmailAndPassword(auth, document.getElementById("admin-email").value.trim(), document.getElementById("admin-password").value);
-      } catch {
-        errEl.textContent = "Invalid email or password.";
-        errEl.classList.remove("hidden");
-      }
-    });
-    document.getElementById("logout-btn").addEventListener("click", () => signOut(auth));
-
-    onAuthStateChanged(auth, (user) => {
-      if (unsub) { unsub(); unsub = null; }
-      if (user) {
-        document.getElementById("admin-login").classList.add("hidden");
-        document.getElementById("admin-panel").classList.remove("hidden");
-        document.getElementById("admin-user-email").textContent = user.email;
-        unsub = onSnapshot(colRef, (snap) => {
-          allMembers = snap.docs.map(d => d.data());
-          renderAdminTable();
-        });
-      } else {
-        allMembers = [];
-        document.getElementById("admin-login").classList.remove("hidden");
-        document.getElementById("admin-panel").classList.add("hidden");
-      }
-    });
-  </script>
-</body>
-</html>
