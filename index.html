@@ -12,19 +12,19 @@
     tailwind.config = { theme: { extend: { fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] } } } };
   </script>
 </head>
-<body class="bg-gradient-to-br from-emerald-50/60 via-slate-50 to-teal-50/60 text-slate-800 font-sans min-h-screen">
+<body class="bg-gradient-to-br from-blue-50/50 via-white to-sky-50/40 text-slate-800 font-sans min-h-screen">
   <!-- Header -->
   <header class="bg-white/80 backdrop-blur border-b border-slate-200/70 sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">P</div>
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">P</div>
         <div>
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-tight">PEPIAS Kaderisasi</h1>
           <p class="text-[11px] text-slate-500 hidden sm:block">Direktori Pengalaman Program (3 Tahun)</p>
         </div>
       </div>
       <nav class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl">
-        <button id="tab-form" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-emerald-700 shadow-sm">Borang Ahli</button>
+        <button id="tab-form" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-blue-700 shadow-sm">Borang Ahli</button>
         <button id="tab-admin" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900">Admin</button>
       </nav>
     </div>
@@ -36,19 +36,19 @@
     <!-- PUBLIC FORM VIEW -->
     <section id="view-form">
       <div class="text-center mb-6">
-        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-800 text-[11px] font-semibold mb-2">Ambil masa ~1–2 minit sahaja</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-100/80 text-blue-800 text-[11px] font-semibold mb-2">Ambil masa ~1–2 minit sahaja</span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Assalamualaikum! Jom kongsi pengalaman anda</h2>
-        <p class="text-sm text-slate-600 mt-1.5 max-w-lg mx-auto leading-relaxed">Data ini membantu JK Kaderisasi Pusat mengenali pengalaman anda dalam program PEPIAS. Semua maklumat adalah sulit.</p>
+        <p class="text-sm text-slate-600 mt-1.5 max-w-lg mx-auto leading-relaxed">Data ini membantu Majlis Kaderisasi Pusat mengenali pengalaman anda dalam program PEPIAS.</p>
       </div>
 
       <!-- Progress Bar -->
       <div class="bg-white border border-slate-200/80 rounded-2xl p-4 mb-5 shadow-sm">
         <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-          <span id="step-label" class="text-emerald-700">Profil Diri</span>
-          <span id="step-pct">33%</span>
+          <span id="step-label" class="text-blue-700">Langkah 1 — Profil Diri</span>
+          <span id="step-pct">25%</span>
         </div>
         <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-          <div id="progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 33%"></div>
+          <div id="progress-bar" class="h-full bg-blue-500 rounded-full transition-all duration-300" style="width: 25%"></div>
         </div>
       </div>
 
@@ -62,40 +62,42 @@
           <div class="space-y-4">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Penuh <span class="text-rose-500">*</span></label>
-              <input id="f-name" type="text" required placeholder="Seperti dalam kad pengenalan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="f-name" type="text" required placeholder="Seperti dalam kad pengenalan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. Kad Pengenalan <span class="text-rose-500">*</span></label>
-                <input id="f-ic" type="text" required placeholder="Contoh: 020902-10-XXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <input id="f-ic" type="text" required placeholder="Contoh: 020902-10-XXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. Telefon <span class="text-rose-500">*</span></label>
-                <input id="f-phone" type="tel" required placeholder="Contoh: 012-3456789" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <input id="f-phone" type="tel" required placeholder="Contoh: 012-3456789" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
               </div>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Emel <span class="text-rose-500">*</span></label>
-              <input id="f-email" type="email" required placeholder="nama@contoh.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="f-email" type="email" required placeholder="nama@contoh.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1.5">Cawangan <span class="text-rose-500">*</span></label>
-                <select id="f-branch" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <select id="f-branch" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                   <option value="">-- Pilih Cawangan --</option>
-                  <option value="PMGKS">PMGKS (Kuala Selangor)</option>
-                  <option value="PMGPJ">PMGPJ (Petaling Jaya)</option>
-                  <option value="PMGKL">PMGKL (Kuala Lumpur)</option>
-                  <option value="PMGG">PMGG (Gombak)</option>
-                  <option value="PMGHL">PMGHL (Hulu Langat)</option>
-                  <option value="PMGSA">PMGSA (Shah Alam)</option>
-                  <option value="PMGB">PMGB (Bangi)</option>
-                  <option value="Lain-lain">Lain-lain</option>
+                  <option value="Kuala Selangor">Kuala Selangor</option>
+                  <option value="Kuala Langat">Kuala Langat</option>
+                  <option value="Ampang">Ampang</option>
+                  <option value="Bangi">Bangi</option>
+                  <option value="Gombak">Gombak</option>
+                  <option value="Klang">Klang</option>
+                  <option value="Sabak Bernam">Sabak Bernam</option>
+                  <option value="Petaling Jaya">Petaling Jaya</option>
+                  <option value="Shah Alam">Shah Alam</option>
+                  <option value="Pusat">Pusat</option>
                 </select>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1.5">Status <span class="text-rose-500">*</span></label>
-                <select id="f-status" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <select id="f-status" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                   <option value="">-- Pilih Status --</option>
                   <option value="Pimpinan Kanan">Pimpinan Kanan</option>
                   <option value="Mantan Pimpinan Kanan">Mantan Pimpinan Kanan</option>
@@ -111,7 +113,7 @@
             </div>
           </div>
           <div class="flex justify-end pt-2">
-            <button id="to-step-gate" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">Seterusnya →</button>
+            <button id="to-step-gate" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">Seterusnya →</button>
           </div>
         </div>
 
@@ -124,7 +126,7 @@
             </p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button id="btn-penggerak-yes" type="button" class="text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition">
+            <button id="btn-penggerak-yes" type="button" class="text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 transition">
               <div class="font-bold text-slate-900 text-sm">Ya, saya pernah jadi Penggerak</div>
               <div class="text-xs text-slate-500 mt-1">Pilih program &amp; jawatan spesifik anda</div>
             </button>
@@ -143,34 +145,77 @@
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h3 class="text-base font-bold text-slate-900">3. Pengalaman Penggerak</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Pilih program dan jawatan spesifik yang anda pegang.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Pilih program, tahun, dan jawatan spesifik yang anda pegang.</p>
             </div>
-            <button id="add-prog-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold transition">+ Tambah Program</button>
+            <button id="add-prog-btn" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold transition">+ Tambah Program</button>
           </div>
           <div id="programs-list" class="space-y-3"></div>
           <div class="flex items-center justify-between gap-3 pt-2">
             <button id="roles-back-gate" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">← Kembali</button>
-            <button id="roles-to-submit" type="button" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">Seterusnya →</button>
+            <button id="roles-to-submit" type="button" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">Seterusnya →</button>
           </div>
         </div>
 
-        <!-- FINAL STEP: NOTES & SUBMIT -->
+        <!-- FINAL STEP: PREFERENCES, NOTES, FULL REVIEW & SUBMIT -->
         <div id="step-submit" class="hidden bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
           <div>
             <h3 class="text-base font-bold text-slate-900">Semak &amp; Hantar</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Kongsi sebarang catatan tambahan jika ada, kemudian tekan Hantar.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Kongsi minat atau catatan tambahan jika ada, semak maklumat anda, kemudian tekan Hantar.</p>
           </div>
+
+          <div class="space-y-2.5">
+            <label class="block text-xs font-semibold text-slate-700">
+              Minat / Keutamaan Peranan Masa Hadapan <span class="text-slate-400 font-normal">(Pilihan — boleh pilih lebih dari satu)</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="JKU (Pengarah / MB / PC)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>JKU (Pengarah / MB / PC)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro PREPTECH" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro PREPTECH</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro MCD" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro MCD</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro PUBPRO" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro PUBPRO</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro 2P" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro 2P (Pendaftaran &amp; Perhubungan)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro PEPEL" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro PEPEL (Logistik)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Biro Protokol" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro Protokol</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Fasilitator" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Fasilitator</span>
+              </label>
+            </div>
+          </div>
+
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1.5">Catatan Tambahan <span class="text-slate-400 font-normal">(Pilihan)</span></label>
-            <textarea id="f-notes" rows="3" placeholder="Contoh: Berminat menyertai sebagai penggerak program akan datang, atau mahir Canva/multimedia..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            <textarea id="f-notes" rows="3" placeholder="Contoh: Berminat menyertai sebagai penggerak program akan datang, atau mahir Canva/multimedia..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
           </div>
-          <div class="bg-emerald-50/70 border border-emerald-200/70 rounded-2xl p-4 text-xs text-emerald-900 space-y-1">
-            <p class="font-bold">Ringkasan Anda:</p>
-            <p id="review-summary" class="text-emerald-800"></p>
+
+          <div class="bg-blue-50/70 border border-blue-200/70 rounded-2xl p-4 text-xs text-blue-900 space-y-3">
+            <p class="font-bold text-sm text-blue-950">Ringkasan Anda (Sila semak sebelum hantar):</p>
+            <div id="review-summary" class="space-y-3 text-blue-900"></div>
           </div>
+
           <div class="flex items-center justify-between gap-3 pt-2">
             <button id="submit-back" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">← Kembali</button>
-            <button id="submit-btn" type="submit" class="px-7 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">Hantar Rekod</button>
+            <button id="submit-btn" type="submit" class="px-7 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">Hantar Rekod</button>
           </div>
         </div>
       </form>
@@ -185,7 +230,7 @@
           <input id="admin-email" type="email" required placeholder="Email" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
           <input id="admin-password" type="password" required placeholder="Password" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
           <p id="login-error" class="hidden text-xs font-medium text-rose-600"></p>
-          <button id="login-btn" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Sign In</button>
+          <button id="login-btn" type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm">Sign In</button>
         </form>
       </div>
 
@@ -193,7 +238,7 @@
         <div class="bg-white border border-slate-200 rounded-2xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div class="text-xs text-slate-600">Signed in as <strong id="admin-user-email" class="text-slate-900"></strong></div>
           <div class="flex items-center gap-2">
-            <button id="export-csv-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">Export CSV</button>
+            <button id="export-csv-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Export CSV</button>
             <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold transition">Sign Out</button>
           </div>
         </div>
@@ -202,14 +247,16 @@
           <input id="filter-search" type="text" placeholder="Search name, role, phone..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           <select id="filter-branch" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
             <option value="">All Cawangan</option>
-            <option value="PMGKS">PMGKS</option>
-            <option value="PMGPJ">PMGPJ</option>
-            <option value="PMGKL">PMGKL</option>
-            <option value="PMGG">PMGG</option>
-            <option value="PMGHL">PMGHL</option>
-            <option value="PMGSA">PMGSA</option>
-            <option value="PMGB">PMGB</option>
-            <option value="Lain-lain">Lain-lain</option>
+            <option value="Kuala Selangor">Kuala Selangor</option>
+            <option value="Kuala Langat">Kuala Langat</option>
+            <option value="Ampang">Ampang</option>
+            <option value="Bangi">Bangi</option>
+            <option value="Gombak">Gombak</option>
+            <option value="Klang">Klang</option>
+            <option value="Sabak Bernam">Sabak Bernam</option>
+            <option value="Petaling Jaya">Petaling Jaya</option>
+            <option value="Shah Alam">Shah Alam</option>
+            <option value="Pusat">Pusat</option>
           </select>
           <select id="filter-penggerak" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
             <option value="">All Members</option>
@@ -224,7 +271,7 @@
               <tr>
                 <th class="px-4 py-3">Member</th>
                 <th class="px-4 py-3">Cawangan / Status</th>
-                <th class="px-4 py-3">Penggerak Experience</th>
+                <th class="px-4 py-3">Penggerak Experience &amp; Minat</th>
                 <th class="px-4 py-3 text-right">Total</th>
               </tr>
             </thead>
@@ -250,12 +297,14 @@
     };
 
     const PROGRAM_OPTIONS = [
-      "Ihya' Ramadan (IHRAM) 26", "Ihya' Ramadan (IHRAM) 25", "Ihya' Ramadan (IHRAM) 24",
-      "Perkampungan Menara Gading Selangor (PMGS) 26", "Perkampungan Menara Gading Selangor (PMGS) 25", "Perkampungan Menara Gading Selangor (PMGS) 24",
-      "Kem Latihan Asas PEPIAS (KELAPE) 26", "Kem Latihan Asas PEPIAS (KELAPE) 25", "Kem Latihan Asas PEPIAS (KELAPE) 24",
-      "Selangor Islamic Youth Leadership Camp (SOUL) 26", "Selangor Islamic Youth Leadership Camp (SOUL) 25", "Selangor Islamic Youth Leadership Camp (SOUL) 24",
+      "Ihya' Ramadan (IHRAM)",
+      "Perkampungan Menara Gading Selangor (PMGS)",
+      "Kem Latihan Asas PEPIAS (KELAPE)",
+      "Selangor Islamic Youth Leadership Camp (SOUL)",
       "Lain-lain",
     ];
+
+    const YEAR_OPTIONS = ["2030", "2029", "2028", "2027", "2026", "2025", "2024"];
 
     const ROLE_GROUPS = [
       {
@@ -301,6 +350,29 @@
     const programsList = document.getElementById("programs-list");
     const statusBanner = document.getElementById("status-banner");
 
+    function getPreferencesData() {
+      return Array.from(document.querySelectorAll('input[name="pref-role"]:checked')).map(el => el.value);
+    }
+
+    function getProgramsData() {
+      return Array.from(document.querySelectorAll(".prog-row"))
+        .map(r => {
+          const selected = r.querySelector(".p-name").value;
+          const custom = r.querySelector(".p-custom").value.trim();
+          const year = r.querySelector(".p-year").value;
+          const role = r.querySelector(".p-role").value;
+
+          const baseName = selected === "Lain-lain" ? custom : selected;
+          if (!baseName || !year || !role) return null;
+
+          return {
+            program: `${baseName} ${year}`,
+            role,
+          };
+        })
+        .filter(Boolean);
+    }
+
     function showStep(key) {
       Object.entries(steps).forEach(([k, el]) => el.classList.toggle("hidden", k !== key));
       const meta = {
@@ -316,18 +388,54 @@
 
       if (key === "submit") {
         const name = document.getElementById("f-name").value.trim() || "-";
+        const ic = document.getElementById("f-ic").value.trim() || "-";
+        const phone = document.getElementById("f-phone").value.trim() || "-";
+        const email = document.getElementById("f-email").value.trim() || "-";
         const branch = document.getElementById("f-branch").value || "-";
         const status = document.getElementById("f-status").value || "-";
-        const count = isPenggerak ? getProgramsData().length : 0;
-        document.getElementById("review-summary").textContent =
-          `${name} • ${branch} (${status}) • ${isPenggerak ? `${count} rekod pengalaman Penggerak` : "Belum pernah jadi Penggerak"}`;
+        const programs = isPenggerak ? getProgramsData() : [];
+        const prefs = getPreferencesData();
+
+        const progHtml = isPenggerak && programs.length
+          ? `<ul class="space-y-1.5 mt-1">
+              ${programs.map(p => `
+                <li class="bg-white/80 border border-blue-200/60 rounded-xl px-3 py-2">
+                  <span class="font-semibold text-blue-950">${p.program}</span>
+                  <span class="block text-[11px] text-blue-800">${p.role}</span>
+                </li>
+              `).join("")}
+            </ul>`
+          : `<p class="italic text-blue-800/80 mt-0.5">Tidak / Belum pernah menjadi Penggerak</p>`;
+
+        const prefsHtml = prefs.length
+          ? `<p class="text-blue-950 mt-0.5">${prefs.join(", ")}</p>`
+          : `<p class="italic text-blue-800/70 mt-0.5">Tiada pilihan</p>`;
+
+        document.getElementById("review-summary").innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 bg-white/80 border border-blue-200/60 rounded-xl p-3">
+            <div><span class="text-blue-700 font-semibold block">Nama Penuh</span>${name}</div>
+            <div><span class="text-blue-700 font-semibold block">No. Kad Pengenalan</span>${ic}</div>
+            <div><span class="text-blue-700 font-semibold block">No. Telefon</span>${phone}</div>
+            <div><span class="text-blue-700 font-semibold block">Emel</span>${email}</div>
+            <div><span class="text-blue-700 font-semibold block">Cawangan</span>${branch}</div>
+            <div><span class="text-blue-700 font-semibold block">Status</span>${status}</div>
+          </div>
+          <div>
+            <span class="text-blue-800 font-bold block mb-1">Pengalaman Penggerak (${programs.length})</span>
+            ${progHtml}
+          </div>
+          <div>
+            <span class="text-blue-800 font-bold block">Minat / Keutamaan Peranan</span>
+            ${prefsHtml}
+          </div>
+        `;
       }
     }
 
     function showBanner(msg, type = "success") {
       statusBanner.textContent = msg;
       statusBanner.className = `mb-6 rounded-2xl px-4 py-3.5 text-sm font-medium border shadow-sm ${
-        type === "success" ? "bg-emerald-50 text-emerald-800 border-emerald-200" : "bg-rose-50 text-rose-800 border-rose-200"
+        type === "success" ? "bg-blue-50 text-blue-800 border-blue-200" : "bg-rose-50 text-rose-800 border-rose-200"
       }`;
       statusBanner.classList.remove("hidden");
       setTimeout(() => statusBanner.classList.add("hidden"), 6000);
@@ -337,15 +445,22 @@
       const row = document.createElement("div");
       row.className = "prog-row p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5";
       row.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-5">
             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Program</label>
             <select class="p-name w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
               <option value="">-- Pilih Program --</option>
               ${PROGRAM_OPTIONS.map(p => `<option value="${p}">${p}</option>`).join("")}
             </select>
           </div>
-          <div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tahun</label>
+            <select class="p-year w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="">-- Tahun --</option>
+              ${YEAR_OPTIONS.map(y => `<option value="${y}">${y}</option>`).join("")}
+            </select>
+          </div>
+          <div class="sm:col-span-4">
             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jawatan Spesifik</label>
             <select class="p-role w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
               <option value="">-- Pilih Jawatan --</option>
@@ -353,21 +468,37 @@
             </select>
           </div>
         </div>
+        <div class="p-custom-wrap hidden">
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Program Lain</label>
+          <input type="text" class="p-custom w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" placeholder="Contoh: PMGD Kuala Selangor, PEPIKUS, dll." />
+        </div>
         <div class="flex justify-end">
           <button type="button" class="remove-row text-xs font-semibold text-rose-500 hover:text-rose-700">Buang baris</button>
         </div>
       `;
+
+      const selectProg = row.querySelector(".p-name");
+      const customWrap = row.querySelector(".p-custom-wrap");
+      const customInput = row.querySelector(".p-custom");
+
+      selectProg.addEventListener("change", () => {
+        const isOther = selectProg.value === "Lain-lain";
+        customWrap.classList.toggle("hidden", !isOther);
+        if (!isOther) customInput.value = "";
+      });
+
       row.querySelector(".remove-row").addEventListener("click", () => {
         if (programsList.children.length > 1) row.remove();
       });
       programsList.appendChild(row);
     }
 
-    function getProgramsData() {
-      return Array.from(document.querySelectorAll(".prog-row"))
-        .map(r => ({ program: r.querySelector(".p-name").value, role: r.querySelector(".p-role").value }))
-        .filter(p => p.program && p.role);
-    }
+    // Update Ringkasan live if user checks preferences on the submit step
+    document.querySelectorAll('input[name="pref-role"]').forEach(el => {
+      el.addEventListener("change", () => {
+        if (!steps.submit.classList.contains("hidden")) showStep("submit");
+      });
+    });
 
     // Step Navigation
     document.getElementById("to-step-gate").addEventListener("click", () => {
@@ -391,7 +522,7 @@
     document.getElementById("roles-back-gate").addEventListener("click", () => showStep("gate"));
     document.getElementById("roles-to-submit").addEventListener("click", () => {
       if (getProgramsData().length === 0) {
-        showBanner("Sila pilih sekurang-kurangnya satu program dan jawatan spesifik.", "error");
+        showBanner("Sila pilih sekurang-kurangnya satu program, tahun, dan jawatan spesifik.", "error");
         return;
       }
       showStep("submit");
@@ -418,6 +549,7 @@
           status: document.getElementById("f-status").value,
           isPenggerak,
           programs: isPenggerak ? getProgramsData() : [],
+          preferences: getPreferencesData(),
           notes: document.getElementById("f-notes").value.trim(),
           updatedAt: serverTimestamp(),
         });
@@ -442,14 +574,14 @@
       document.getElementById("view-form").classList.remove("hidden");
       document.getElementById("view-admin").classList.add("hidden");
       document.getElementById("main-container").className = "max-w-2xl mx-auto px-4 py-6 sm:py-10";
-      tabForm.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-emerald-700 shadow-sm";
+      tabForm.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-blue-700 shadow-sm";
       tabAdmin.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900";
     });
     tabAdmin.addEventListener("click", () => {
       document.getElementById("view-form").classList.add("hidden");
       document.getElementById("view-admin").classList.remove("hidden");
       document.getElementById("main-container").className = "max-w-5xl mx-auto px-4 py-6 sm:py-10";
-      tabAdmin.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-emerald-700 shadow-sm";
+      tabAdmin.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-blue-700 shadow-sm";
       tabForm.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition text-slate-600 hover:text-slate-900";
     });
 
@@ -462,7 +594,7 @@
       const filtered = allMembers.filter(m => {
         const matchB = !b || m.branch === b;
         const matchPg = !pg || (pg === "yes" ? m.isPenggerak : !m.isPenggerak);
-        const blob = `${m.name} ${m.phone || ""} ${m.email || ""} ${m.notes || ""} ${(m.programs || []).map(x => `${x.program} ${x.role}`).join(" ")}`.toLowerCase();
+        const blob = `${m.name} ${m.phone || ""} ${m.email || ""} ${m.notes || ""} ${(m.preferences || []).join(" ")} ${(m.programs || []).map(x => `${x.program} ${x.role}`).join(" ")}`.toLowerCase();
         return matchB && matchPg && (!q || blob.includes(q));
       });
 
@@ -474,8 +606,11 @@
       tbody.innerHTML = filtered.map(m => {
         const progs = m.programs || [];
         const badges = m.isPenggerak && progs.length
-          ? progs.map(pr => `<span class="inline-block mr-1.5 mb-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-medium">${pr.program}: <strong>${pr.role}</strong></span>`).join("")
+          ? progs.map(pr => `<span class="inline-block mr-1.5 mb-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 text-[11px] font-medium">${pr.program}: <strong>${pr.role}</strong></span>`).join("")
           : `<span class="text-xs text-slate-400 italic">Belum pernah jadi Penggerak</span>`;
+        const minatHtml = (m.preferences && m.preferences.length)
+          ? `<div class="mt-1.5 text-[11px] text-slate-600"><span class="font-semibold text-slate-700">Minat:</span> ${m.preferences.join(", ")}</div>`
+          : "";
         return `
           <tr class="hover:bg-slate-50/70">
             <td class="px-4 py-3 align-top">
@@ -487,7 +622,7 @@
               <div class="font-semibold text-slate-800">${m.branch || "-"}</div>
               <div class="text-slate-500">${m.status || "-"}</div>
             </td>
-            <td class="px-4 py-3 align-top">${badges}${m.notes ? `<p class="text-[11px] text-slate-500 mt-1 italic">"${m.notes}"</p>` : ""}</td>
+            <td class="px-4 py-3 align-top">${badges}${minatHtml}${m.notes ? `<p class="text-[11px] text-slate-500 mt-1 italic">"${m.notes}"</p>` : ""}</td>
             <td class="px-4 py-3 align-top text-right whitespace-nowrap text-xs font-semibold text-slate-700">${progs.length} prog</td>
           </tr>
         `;
@@ -495,13 +630,13 @@
     }
 
     document.getElementById("export-csv-btn").addEventListener("click", () => {
-      const rows = [["Nama Penuh", "No. KP", "Telefon", "Emel", "Cawangan", "Status", "Penggerak?", "Program", "Jawatan", "Catatan"].join(",")];
+      const rows = [["Nama Penuh", "No. KP", "Telefon", "Emel", "Cawangan", "Status", "Penggerak?", "Program", "Jawatan", "Minat / Keutamaan", "Catatan"].join(",")];
       allMembers.forEach(m => {
         const list = (m.programs && m.programs.length) ? m.programs : [{ program: "-", role: "-" }];
         list.forEach(pr => {
           rows.push([
             m.name, m.ic || "", m.phone || "", m.email || "", m.branch || "", m.status || "",
-            m.isPenggerak ? "Ya" : "Tidak", pr.program, pr.role, (m.notes || "").replace(/\n/g, " ")
+            m.isPenggerak ? "Ya" : "Tidak", pr.program, pr.role, (m.preferences || []).join("; "), (m.notes || "").replace(/\n/g, " ")
           ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
         });
       });
