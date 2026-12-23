@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rekod Pengalaman Kaderisasi PEPIAS</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -277,7 +278,7 @@
         <div class="bg-white border border-slate-200 rounded-2xl px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div class="text-xs text-slate-600">Log masuk sebagai <strong id="admin-user-email" class="text-slate-900"></strong></div>
           <div class="flex items-center gap-2">
-            <button id="export-csv-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Eksport CSV</button>
+            <button id="export-csv-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Muat Turun Excel</button>
             <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold transition">Log Keluar</button>
           </div>
         </div>
@@ -698,16 +699,37 @@
       });
     }
 
-    document.getElementById("export-csv-btn").addEventListener("click", () => {
-      const rows = [["Nama Penuh", "No. KP", "Telefon", "Emel", "Cawangan", "Status", "Penggerak?", "Program", "Jawatan", "Minat / Keutamaan", "Catatan"].join(",")];
+  document.getElementById("export-csv-btn").addEventListener("click", () => {
+      if (!allMembers.length) {
+        showBanner("Tiada rekod untuk dimuat turun.", "error");
+        return;
+      }
+
+      const data = [];
       allMembers.forEach(m => {
         const list = (m.programs && m.programs.length) ? m.programs : [{ program: "-", role: "-" }];
         list.forEach(pr => {
-          rows.push([
-            m.name, m.ic || "", m.phone || "", m.email || "", m.branch || "", m.status || "",
-            m.isPenggerak ? "Ya" : "Tidak", pr.program, pr.role, (m.preferences || []).join("; "), (m.notes || "").replace(/\n/g, " ")
-          ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+          data.push({
+            "Nama Penuh": m.name || "",
+            "No. KP": m.ic || "",
+            "Telefon": m.phone || "",
+            "Emel": m.email || "",
+            "Cawangan": m.branch || "",
+            "Status": m.status || "",
+            "Penggerak?": m.isPenggerak ? "Ya" : "Tidak",
+            "Program": pr.program || "-",
+            "Jawatan": pr.role || "-",
+            "Minat / Keutamaan": (m.preferences || []).join("; "),
+            "Catatan": (m.notes || "").replace(/\n/g, " "),
+          });
         });
+      });
+
+      const ws = XLSX.utils.json_to_sheet(data);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Kaderisasi PEPIAS");
+      XLSX.writeFile(wb, "kaderisasi_experiences.xlsx");
+    });
       });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" }));
