@@ -730,13 +730,7 @@
       XLSX.utils.book_append_sheet(wb, ws, "Kaderisasi PEPIAS");
       XLSX.writeFile(wb, "kaderisasi_experiences.xlsx");
     });
-      });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" }));
-      a.download = "kaderisasi_experiences.csv";
-      a.click();
-    });
-
+    
     ["filter-search", "filter-branch", "filter-penggerak"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderAdminTable);
     });
