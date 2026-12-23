@@ -580,7 +580,7 @@
     });
     document.getElementById("submit-back").addEventListener("click", () => showStep(isPenggerak ? "roles" : "gate"));
     document.getElementById("add-prog-btn").addEventListener("click", addProgramRow);
-    document.getElementById("new-submission-btn").addEventListener("click", () => showStep(1));
+    document.getElementById("new-submission-btn").addEventListener("click", () => window.location.reload());
 
     // Hantar Borang
     document.getElementById("member-form").addEventListener("submit", async (e) => {
