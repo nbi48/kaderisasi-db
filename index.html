@@ -422,7 +422,7 @@
       formHero.classList.toggle("hidden", isDone);
       progressWrap.classList.toggle("hidden", isDone);
       stepDone.classList.toggle("hidden", !isDone);
-      Object.entries(steps).forEach(([k, el]) => el.classList.toggle("hidden", isDone || k !== key));
+      Object.entries(steps).forEach(([k, el]) => el.classList.toggle("hidden", isDone || String(k) !== String(key)));
 
       if (!isDone) {
         const meta = {
