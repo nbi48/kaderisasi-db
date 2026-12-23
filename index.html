@@ -99,15 +99,12 @@
                 <label class="block text-xs font-semibold text-slate-700 mb-1.5">Status <span class="text-rose-500">*</span></label>
                 <select id="f-status" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                   <option value="">-- Pilih Status --</option>
-                  <option value="Pimpinan Kanan">Pimpinan Kanan</option>
-                  <option value="Mantan Pimpinan Kanan">Mantan Pimpinan Kanan</option>
+                  <option value="Kanan Pusat">Kanan Pusat</option>
                   <option value="Exco Pusat">Exco Pusat</option>
-                  <option value="Mantan Exco Pusat">Mantan Exco Pusat</option>
-                  <option value="Mantan Kanan Pusat">Mantan Kanan Pusat</option>
-                  <option value="Pimpinan">Pimpinan</option>
+                  <option value="Kanan Cawangan">Kanan Cawangan</option>
+                  <option value="Biro Cawangan">Biro Cawangan</option>
                   <option value="Mantan Pimpinan">Mantan Pimpinan</option>
                   <option value="Ahli Biasa">Ahli Biasa</option>
-                  <option value="Tiada">Tiada</option>
                 </select>
               </div>
             </div>
@@ -181,8 +178,12 @@
                 <span>Bendahari/Penolong Bendahari</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
-                <input type="checkbox" name="pref-role" value="Penyelaras Program (PC Pengurusan/Pengisian)" class="rounded text-blue-600 focus:ring-blue-500" />
-                <span>Penyelaras Program (PC Pengurusan/Pengisian)</span>
+                <input type="checkbox" name="pref-role" value="Penyelaras Program (Pengurusan)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Penyelaras Program (Pengurusan)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
+                <input type="checkbox" name="pref-role" value="Penyelaras Program (Pengisian)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Penyelaras Program (Pengisian)</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
                 <input type="checkbox" name="pref-role" value="Ketua Fasilitator/Penolong Ketua Fasilitator" class="rounded text-blue-600 focus:ring-blue-500" />
@@ -193,28 +194,28 @@
                 <span>Fasilitator</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
-                <input type="checkbox" name="pref-role" value="Unit Modul" class="rounded text-blue-600 focus:ring-blue-500" />
-                <span>Unit Modul</span>
+                <input type="checkbox" name="pref-role" value="Unit Modul (UNIMO)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Unit Modul (UNIMO)</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
-                <input type="checkbox" name="pref-role" value="Biro PREPTECH" class="rounded text-blue-600 focus:ring-blue-500" />
-                <span>Biro PREPTECH</span>
+                <input type="checkbox" name="pref-role" value="Biro Persediaan & Teknikal (PREPTECH)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro Persediaan &amp; Teknikal (PREPTECH)</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
-                <input type="checkbox" name="pref-role" value="Biro MCD" class="rounded text-blue-600 focus:ring-blue-500" />
-                <span>Biro MCD</span>
+                <input type="checkbox" name="pref-role" value="Biro Makanan & Cenderahati (MCD)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro Makanan &amp; Cenderahati (MCD)</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
-                <input type="checkbox" name="pref-role" value="Biro PUBPRO" class="rounded text-blue-600 focus:ring-blue-500" />
-                <span>Biro PUBPRO</span>
+                <input type="checkbox" name="pref-role" value="Biro Promosi, Publisiti & Dokumentasi (PUBPRO)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro Promosi, Publisiti &amp; Dokumentasi (PUBPRO)</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
-                <input type="checkbox" name="pref-role" value="Biro 2P (Pendaftaran & Perhubungan)" class="rounded text-blue-600 focus:ring-blue-500" />
-                <span>Biro 2P (Pendaftaran &amp; Perhubungan)</span>
+                <input type="checkbox" name="pref-role" value="Biro Pendaftaran & Perhubungan (2P)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro Pendaftaran &amp; Perhubungan (2P)</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
-                <input type="checkbox" name="pref-role" value="Biro PEPEL (Logistik)" class="rounded text-blue-600 focus:ring-blue-500" />
-                <span>Biro PEPEL (Logistik)</span>
+                <input type="checkbox" name="pref-role" value="Biro Pengangkutan, Penginapan & Logistik (PEPEL)" class="rounded text-blue-600 focus:ring-blue-500" />
+                <span>Biro Pengangkutan, Penginapan &amp; Logistik (PEPEL)</span>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 cursor-pointer">
                 <input type="checkbox" name="pref-role" value="Biro Protokol" class="rounded text-blue-600 focus:ring-blue-500" />
@@ -293,6 +294,7 @@
                 <th class="px-4 py-3">Cawangan / Status</th>
                 <th class="px-4 py-3">Pengalaman Penggerak &amp; Minat</th>
                 <th class="px-4 py-3 text-right">Jumlah</th>
+                <th class="px-4 py-3 text-right">Tindakan</th>
               </tr>
             </thead>
             <tbody id="admin-tbody" class="divide-y divide-slate-100"></tbody>
@@ -304,7 +306,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -621,7 +623,7 @@
 
       const tbody = document.getElementById("admin-tbody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-400 text-sm">Tiada rekod yang sepadan ditemui.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-400 text-sm">Tiada rekod yang sepadan ditemui.</td></tr>`;
         return;
       }
       tbody.innerHTML = filtered.map(m => {
@@ -645,9 +647,26 @@
             </td>
             <td class="px-4 py-3 align-top">${badges}${minatHtml}${m.notes ? `<p class="text-[11px] text-slate-500 mt-1 italic">"${m.notes}"</p>` : ""}</td>
             <td class="px-4 py-3 align-top text-right whitespace-nowrap text-xs font-semibold text-slate-700">${progs.length} program</td>
+            <td class="px-4 py-3 align-top text-right whitespace-nowrap">
+              <button type="button" data-del-id="${m.id}" data-del-name="${m.name}" class="del-record-btn px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold transition">Padam</button>
+            </td>
           </tr>
         `;
       }).join("");
+
+      document.querySelectorAll(".del-record-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const { delId, delName } = btn.dataset;
+          if (!confirm(`Padam rekod "${delName}"? Tindakan ini tidak boleh dibatalkan.`)) return;
+          try {
+            await deleteDoc(doc(db, "kaderisasi_experiences", delId));
+            showBanner(`Rekod "${delName}" telah dipadam.`);
+          } catch (err) {
+            console.error(err);
+            showBanner("Ralat memadam rekod. Sila cuba lagi.", "error");
+          }
+        });
+      });
     }
 
     document.getElementById("export-csv-btn").addEventListener("click", () => {
@@ -691,7 +710,7 @@
         document.getElementById("admin-panel").classList.remove("hidden");
         document.getElementById("admin-user-email").textContent = user.email;
         unsub = onSnapshot(colRef, (snap) => {
-          allMembers = snap.docs.map(d => d.data());
+          allMembers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           renderAdminTable();
         });
       } else {
