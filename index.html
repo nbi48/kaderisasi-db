@@ -35,14 +35,14 @@
 
     <!-- PAPARAN BORANG AWAM -->
     <section id="view-form">
-      <div class="text-center mb-6">
+      <div id="form-hero" class="text-center mb-6">
         <span class="inline-block px-3 py-1 rounded-full bg-blue-100/80 text-blue-800 text-[11px] font-semibold mb-2">Ambil masa ~1–2 minit sahaja</span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Assalamualaikum! Jom kongsi pengalaman anda</h2>
         <p class="text-sm text-slate-600 mt-1.5 max-w-lg mx-auto leading-relaxed">Data ini membantu Majlis Kaderisasi Pusat mengenali pengalaman anda dalam program PEPIAS.</p>
       </div>
 
       <!-- Bar Kemajuan -->
-      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 mb-5 shadow-sm">
+      <div id="progress-wrap" class="bg-white border border-slate-200/80 rounded-2xl p-4 mb-5 shadow-sm">
         <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
           <span id="step-label" class="text-blue-700">Langkah 1 — Profil Diri</span>
           <span id="step-pct">25%</span>
@@ -240,6 +240,24 @@
           </div>
         </div>
       </form>
+
+      <!-- SKRIN PENGESAHAN SELEPAS HANTAR -->
+      <div id="step-done" class="hidden bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-10 shadow-sm text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Terima kasih! Rekod anda telah dihantar</h3>
+          <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+            Maklumat <strong id="done-name" class="text-slate-900"></strong> telah berjaya disimpan ke dalam Direktori Pengalaman Kaderisasi PEPIAS.
+          </p>
+        </div>
+        <div class="pt-2">
+          <button id="new-submission-btn" type="button" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">Isi Rekod Baharu</button>
+        </div>
+      </div>
     </section>
 
     <!-- PAPARAN ADMIN -->
@@ -367,6 +385,9 @@
       roles: document.getElementById("step-roles"),
       submit: document.getElementById("step-submit"),
     };
+    const formHero = document.getElementById("form-hero");
+    const progressWrap = document.getElementById("progress-wrap");
+    const stepDone = document.getElementById("step-done");
     const stepLabel = document.getElementById("step-label");
     const stepPct = document.getElementById("step-pct");
     const progressBar = document.getElementById("progress-bar");
@@ -397,16 +418,23 @@
     }
 
     function showStep(key) {
-      Object.entries(steps).forEach(([k, el]) => el.classList.toggle("hidden", k !== key));
-      const meta = {
-        1: { label: "Langkah 1 — Profil Diri", pct: "25%" },
-        gate: { label: "Langkah 2 — Penglibatan Penggerak", pct: "50%" },
-        roles: { label: "Langkah 3 — Pengalaman Penggerak", pct: "75%" },
-        submit: { label: "Langkah Terakhir — Semak & Hantar", pct: "100%" },
-      }[key];
-      stepLabel.textContent = meta.label;
-      stepPct.textContent = meta.pct;
-      progressBar.style.width = meta.pct;
+      const isDone = key === "done";
+      formHero.classList.toggle("hidden", isDone);
+      progressWrap.classList.toggle("hidden", isDone);
+      stepDone.classList.toggle("hidden", !isDone);
+      Object.entries(steps).forEach(([k, el]) => el.classList.toggle("hidden", isDone || k !== key));
+
+      if (!isDone) {
+        const meta = {
+          1: { label: "Langkah 1 — Profil Diri", pct: "25%" },
+          gate: { label: "Langkah 2 — Penglibatan Penggerak", pct: "50%" },
+          roles: { label: "Langkah 3 — Pengalaman Penggerak", pct: "75%" },
+          submit: { label: "Langkah Terakhir — Semak & Hantar", pct: "100%" },
+        }[key];
+        stepLabel.textContent = meta.label;
+        stepPct.textContent = meta.pct;
+        progressBar.style.width = meta.pct;
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
 
       if (key === "submit") {
@@ -552,6 +580,7 @@
     });
     document.getElementById("submit-back").addEventListener("click", () => showStep(isPenggerak ? "roles" : "gate"));
     document.getElementById("add-prog-btn").addEventListener("click", addProgramRow);
+    document.getElementById("new-submission-btn").addEventListener("click", () => showStep(1));
 
     // Hantar Borang
     document.getElementById("member-form").addEventListener("submit", async (e) => {
@@ -576,11 +605,11 @@
           notes: document.getElementById("f-notes").value.trim(),
           updatedAt: serverTimestamp(),
         });
-        showBanner(`Terima kasih, ${name}! Rekod anda telah berjaya disimpan.`);
+        document.getElementById("done-name").textContent = name;
         document.getElementById("member-form").reset();
         programsList.innerHTML = "";
         isPenggerak = false;
-        showStep(1);
+        showStep("done");
       } catch (err) {
         console.error(err);
         showBanner("Ralat menyimpan rekod. Sila cuba lagi.", "error");
